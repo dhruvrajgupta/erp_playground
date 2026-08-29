@@ -1,0 +1,63 @@
+services:
+  web:
+    image: odoo:19.0
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD_FILE=/run/secrets/postgresql_password
+    secrets:
+      - postgresql_password
+    networks:
+      - odoo_network
+
+  db:
+    image: postgres:18.2
+    restart: always
+    environment:
+      - POSTGRES_DB=postgres #db name
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgresql_password
+      - POSTGRES_USER=odoo #superuser name
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+    secrets:
+      - postgresql_password
+    networks:
+      - odoo_network
+
+  pgadmin:
+    image: dpage/pgadmin4:9.8
+    ports:
+      - "8080:80"
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+      # - PGADMIN_CONFIG_SERVER_MODE=True
+      - PGADMIN_CONFIG_SERVER_MODE=False # Don't require the user to login
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False # Don't require a "master" password after logging in
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - odoo_network
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:
+  pgadmin-data:
+
+networks:
+  odoo_network:
+    driver: bridge
+
+secrets:
+  postgresql_password:
+    file: odoo_pg_pass

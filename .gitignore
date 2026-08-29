@@ -1,0 +1,4 @@
+__pycache__
+.DS_Store
+odoo_pg_pass
+config/odoo.conf

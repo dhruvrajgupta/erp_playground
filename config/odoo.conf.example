@@ -1,0 +1,14 @@
+[options]
+; ==============================================================================
+; Odoo Configuration Template
+; DO NOT add real passwords or private data to this file.
+; Copy this file to 'odoo.conf' and fill in your local credentials.
+; ==============================================================================
+
+; Directories
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+
+; Security (Leave admin_passwd blank or use a plain text temporary password. 
+; Odoo will automatically encrypt it when you set it via the database manager interface).
+admin_passwd = YOUR_SECRET_MASTER_PASSWORD_HERE
