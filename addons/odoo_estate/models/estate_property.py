@@ -10,7 +10,7 @@ class EstateProperty(models.Model):
 
     name = fields.Char('Title', required=True, default='Unknown')
     description = fields.Text('Description')
-    postcode = fields.Char('PostCode')
+    postcode = fields.Char('PostCode', size=10)
     date_availability = fields.Date(
         'Available From', copy=False, 
         default=lambda self: fields.Date.today() + relativedelta(months=3))
