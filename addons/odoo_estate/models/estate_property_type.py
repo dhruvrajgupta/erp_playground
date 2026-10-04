@@ -4,4 +4,4 @@ class EstatePropertyType(models.Model):
     _name = "estate.property.type"
     _description = "Real Estate Property Type"
 
-    type = fields.Char('Title', required=True)
+    name = fields.Char('Title', required=True)
