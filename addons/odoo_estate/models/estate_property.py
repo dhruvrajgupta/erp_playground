@@ -61,3 +61,7 @@ class EstateProperty(models.Model):
         string="Buyer",
         copy=False,
     )
+    tag_ids = fields.Many2many(
+        "estate.property.tag",
+        string="Property Tags",
+    )
