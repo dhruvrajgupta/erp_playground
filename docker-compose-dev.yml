@@ -2,6 +2,7 @@ services:
   web:
     image: odoo:19.0
     restart: always
+    command: odoo --dev=reload
     depends_on:
       - db
     ports:
