@@ -5,3 +5,8 @@ class EstatePropertyTag(models.Model):
     _description = "Real Estate Property Tag"
 
     name = fields.Char(string="Name", required=True)
+
+    _unique_name = models.Constraint(
+        'UNIQUE(name)', 
+        'The property tag name must be unique.'
+    )

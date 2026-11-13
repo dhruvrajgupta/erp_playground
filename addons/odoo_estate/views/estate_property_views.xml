@@ -128,4 +128,6 @@
             </p>
         </field>
     </record>
+    
+    <menuitem id="estate_menu_action" name="Properties" parent="estate_menu_first_level" action="estate_property_action"/>
 </odoo>
