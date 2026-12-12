@@ -8,6 +8,7 @@ from odoo.tools.float_utils import float_is_zero, float_compare
 class EstateProperty(models.Model):
     _name = "estate.property"
     _description = "Estate Property Specifications"
+    _order = "id desc"
 
     name = fields.Char('Title', required=True, default='Unknown')
     description = fields.Text('Description')
