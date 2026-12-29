@@ -61,3 +61,20 @@ class EstatePropertyOffer(models.Model):
 
     def action_refuse(self):
         return self.write({"status": "refused"})
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            property_id = vals.get("property_id")
+            price = vals.get("price")
+            if property_id:
+                prop = self.env["estate.property"].browse(property_id)
+                existing_prices = prop.offer_ids.mapped("price")
+                if existing_prices and price is not None and price < max(existing_prices):
+                    raise UserError(
+                        f"The offer amount ({price}) must be higher than existing offers "
+                        f"({max(existing_prices)})."
+                    )
+                if prop.state == "new":
+                    prop.write({"state": "offer_received"})
+        return super().create(vals_list)
