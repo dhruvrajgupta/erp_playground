@@ -23,6 +23,14 @@ class EstatePropertyOffer(models.Model):
         inverse="_inverse_date_deadline",
     )
 
+    property_type_id = fields.Many2one(
+        "estate.property.type",
+        related="property_id.property_type_id",
+        string="Property Type",
+        store=True,
+    )
+
+
     _check_price = models.Constraint(
         'CHECK(price > 0)', 
         'The offer price must be strictly positive.'
